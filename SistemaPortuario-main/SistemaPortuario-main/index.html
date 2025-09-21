@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultas de Atracações | Data Wise Solutions</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="imagem/LOGO.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="DATA WISE SOLUTIONS">
+  <meta property="og:description" content="Sistema Portuário">
+  <meta property="og:image" content="https://thomasbastos.com.br/dws/logo.png">
+  <meta property="og:url" content="https://thomasbastos.com.br/dws">
+  <meta property="og:type" content="website">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <img src="imagem/logotipo.png" alt="Logo do Site" style="width: 50px; height: auto;">
+        <h1>Data Wise Solutions</h1>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <i class="fas fa-anchor"></i>
+          <span class="nav-text">Atracações</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-content">
+      <!-- Cabeçalho -->
+      <div class="header">
+        <div class="page-title">
+          <i class="fas fa-anchor"></i>
+          <h2>Consultas de Atracações</h2>
+        </div>
+        <div class="user-actions">
+          <button id="export-btn" class="btn btn-secondary">
+            <i class="fas fa-download"></i>
+            Exportar
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters-card">
+        <div class="filters-header">
+          <div class="filters-title">Filtros de Busca</div>
+        </div>
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label class="filter-label">Data</label>
+            <input type="date" class="filter-input" id="filter-date">
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Navio</label>
+            <select class="filter-input" id="filter-ship">
+                <option value="">Todos os navios</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Status</label>
+            <select class="filter-input" id="filter-status">
+              <option value="">Todos os status</option>
+              <option value="active">Ativo</option>
+              <option value="pending">Pendente</option>
+              <option value="completed">Concluído</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-secondary" id="reset-filters">          
+            <i class="fas fa-redo"></i>
+            Limpar Filtros
+          </button>
+          <button class="btn btn-primary" id="apply-filters">
+            <i class="fas fa-search"></i>
+            Aplicar Filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="table-card">
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Navio <i class="fas fa-sort"></i></th>
+                <th>Armador <i class="fas fa-sort"></i></th>
+                <th>Data Previsão Atracação <i class="fas fa-sort"></i></th>
+                <th>Data Atracação <i class="fas fa-sort"></i></th>
+                <th>Motivo Atraso <i class="fas fa-sort"></i></th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginação -->
+        <div class="pagination">
+          <div class="pagination-info">Mostrando registros</div>
+          <div class="pagination-controls">
+            <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot -->
+  <div id="chatbot-button" class="chatbot-button">💬</div>
+  <div id="chatbot-window" class="chatbot-window">
+    <div class="chatbot-header">
+      <div class="header-info">
+        <div class="bot-avatar">
+            <i class="fas fa-ship"></i>
+        </div>
+        <div>
+          <h3>Assistente Portuário</h3>
+          <span class="status">Online</span>
+        </div>
+      </div>
+      <button id="close-chat" class="close-btn">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot-message">
+        <div class="message-content">
+          Olá! Sou seu assistente do sistema portuário. Como posso ajudar?
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="message-input" placeholder="Digite sua mensagem...">
+      <button id="send-button">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
